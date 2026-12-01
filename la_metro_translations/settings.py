@@ -11,9 +11,10 @@ https://docs.djangoproject.com/en/stable/ref/settings/
 import os
 import ssl
 import sys
-
 import dj_database_url
 import sentry_sdk
+
+from datetime import timedelta
 from sentry_sdk.integrations.django import DjangoIntegration
 
 from la_metro_translations.logging import before_send
@@ -191,6 +192,8 @@ CELERY_TIMEZONE = "America/Los_Angeles"
 CELERY_RESULT_BACKEND = "django-db"
 CELERY_RESULT_EXTENDED = True
 CELERY_TASK_TRACK_STARTED = True
+
+CELERY_RESULT_EXPIRES = timedelta(days=7)
 
 # Heroku Key-Value Store uses TLS with a self-signed certificate
 if CELERY_BROKER_URL.startswith("rediss://"):
